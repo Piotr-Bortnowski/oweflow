@@ -31,9 +31,13 @@ The split and greedy algorithms are plain Java without Spring.
 
 ## Commands
 
-Run from `backend/` with `JAVA_HOME` pointing to JDK 25:
+From the repo root:
 
-- `./mvnw verify` - build and run tests
+- `docker compose up -d --wait` - start PostgreSQL on port 5432
+
+From `backend/`, with `JAVA_HOME` pointing to JDK 25:
+
+- `./mvnw verify` - build and run tests (Docker must be running; tests start their own database)
 - `./mvnw spring-boot:run` - start on port 8080; health is at `/actuator/health`
 
 ## Domain rules
@@ -68,6 +72,12 @@ Run from `backend/` with `JAVA_HOME` pointing to JDK 25:
 - **Not in the MVP:** leaving a group, percentage and fixed splits, public demo, and the
   differentiator (WebSockets, multi-currency or receipt scanning).
 
+## Conventions
+
+- Never edit a migration that is already on `main`; add a new `V<n>__description.sql`.
+- Tests that need Spring or the database use `@IntegrationTest`, so they share one context and one
+  container. Pure logic gets plain unit tests.
+
 ## Database tables
 
 `users`, `groups`, `group_members`, `group_invitations`, `expenses`, `expense_shares`, `settlements`.
@@ -79,7 +89,7 @@ Stages 1 to 5 each include backend, UI and tests.
 
 - [ ] 0. Foundation
   - [x] Backend skeleton with health endpoint
-  - [ ] PostgreSQL in Compose, Flyway, Testcontainers
+  - [x] PostgreSQL in Compose, Flyway, Testcontainers
   - [ ] Angular skeleton showing backend health
   - [ ] GitHub Actions
   - [ ] OpenAPI / Swagger UI
