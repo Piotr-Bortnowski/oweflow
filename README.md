@@ -1,5 +1,7 @@
 # OweFlow
 
+[![CI](https://github.com/Piotr-Bortnowski/oweflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Piotr-Bortnowski/oweflow/actions/workflows/ci.yml)
+
 A full-stack application for splitting expenses within a group. Work in progress.
 
 ## Running locally
@@ -26,3 +28,5 @@ running, but Compose is not needed.
   production.
 - **Email uniqueness is enforced by the database.** A check in application code alone would allow
   duplicates when two registrations arrive at the same time.
+- **CI runs the same command as a developer.** GitHub Actions calls `./mvnw verify` on every pull
+  request and on `main`, so a CI failure can be reproduced locally.
