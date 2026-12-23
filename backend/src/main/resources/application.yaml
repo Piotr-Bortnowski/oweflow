@@ -1,6 +1,15 @@
 spring:
   application:
     name: oweflow
+  # Defaults match docker-compose.yml. Other environments override them with
+  # SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME and SPRING_DATASOURCE_PASSWORD.
+  datasource:
+    url: jdbc:postgresql://localhost:5432/oweflow
+    username: oweflow
+    password: oweflow
+    hikari:
+      # Fail fast when the database is down (default: 30 s).
+      connection-timeout: 5000
 
 management:
   endpoints:
