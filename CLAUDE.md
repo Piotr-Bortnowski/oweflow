@@ -90,8 +90,8 @@ Stages 1 to 5 each include backend, UI and tests.
 - [ ] 0. Foundation
   - [x] Backend skeleton with health endpoint
   - [x] PostgreSQL in Compose, Flyway, Testcontainers
-  - [ ] Angular skeleton showing backend health
-  - [ ] GitHub Actions
+  - [x] GitHub Actions: backend build and tests
+  - [ ] Angular skeleton showing backend health, plus a frontend CI job
   - [ ] OpenAPI / Swagger UI
 - [ ] 1. Auth: register, login, logout, route guards
 - [ ] 2. Groups: create, list, details, access check
