@@ -40,6 +40,12 @@ From `backend/`, with `JAVA_HOME` pointing to JDK 25:
 - `./mvnw verify` - build and run tests (Docker must be running; tests start their own database)
 - `./mvnw spring-boot:run` - start on port 8080; health is at `/actuator/health`
 
+From `frontend/`, with Node.js 26:
+
+- `npm start` - dev server on port 4200; `proxy.conf.json` forwards backend paths to port 8080
+- `npm test -- --watch=false` - run tests once (Vitest)
+- `npm run build` - production build
+
 ## Domain rules
 
 - Amounts are integers in minor units (`bigint` / `long`). Never float or double.
@@ -77,6 +83,8 @@ From `backend/`, with `JAVA_HOME` pointing to JDK 25:
 - Never edit a migration that is already on `main`; add a new `V<n>__description.sql`.
 - Tests that need Spring or the database use `@IntegrationTest`, so they share one context and one
   container. Pure logic gets plain unit tests.
+- Frontend reads data with `httpResource` (signals). Check `hasValue()` before `value()`, which throws
+  after a failed request. File names follow the 2025 style guide (`app.ts`, not `app.component.ts`).
 
 ## Database tables
 
@@ -91,7 +99,7 @@ Stages 1 to 5 each include backend, UI and tests.
   - [x] Backend skeleton with health endpoint
   - [x] PostgreSQL in Compose, Flyway, Testcontainers
   - [x] GitHub Actions: backend build and tests
-  - [ ] Angular skeleton showing backend health, plus a frontend CI job
+  - [x] Angular skeleton showing backend health, plus a frontend CI job
   - [ ] OpenAPI / Swagger UI
 - [ ] 1. Auth: register, login, logout, route guards
 - [ ] 2. Groups: create, list, details, access check

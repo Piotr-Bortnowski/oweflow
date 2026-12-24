@@ -1,0 +1,13 @@
+<p role="status" [class]="status()">
+  @switch (status()) {
+    @case ('checking') {
+      Checking backend…
+    }
+    @case ('up') {
+      Backend is up
+    }
+    @case ('unavailable') {
+      Backend is unavailable
+    }
+  }
+</p>
