@@ -38,7 +38,8 @@ From the repo root:
 From `backend/`, with `JAVA_HOME` pointing to JDK 25:
 
 - `./mvnw verify` - build and run tests (Docker must be running; tests start their own database)
-- `./mvnw spring-boot:run` - start on port 8080; health is at `/actuator/health`
+- `./mvnw spring-boot:run` - start on port 8080; health is at `/actuator/health`,
+  Swagger UI at `/swagger-ui.html`, OpenAPI JSON at `/v3/api-docs`
 
 From `frontend/`, with Node.js 26:
 
@@ -95,12 +96,12 @@ IDs are `bigint identity`, timestamps are `timestamptz`.
 
 Stages 1 to 5 each include backend, UI and tests.
 
-- [ ] 0. Foundation
+- [x] 0. Foundation
   - [x] Backend skeleton with health endpoint
   - [x] PostgreSQL in Compose, Flyway, Testcontainers
   - [x] GitHub Actions: backend build and tests
   - [x] Angular skeleton showing backend health, plus a frontend CI job
-  - [ ] OpenAPI / Swagger UI
+  - [x] OpenAPI / Swagger UI
 - [ ] 1. Auth: register, login, logout, route guards
 - [ ] 2. Groups: create, list, details, access check
 - [ ] 3. Invitations: create, preview, accept, revoke
