@@ -6,7 +6,7 @@ A full-stack application for splitting expenses within a group. Work in progress
 
 ## Running locally
 
-Requires JDK 25 and Docker.
+Requires JDK 25, Node.js 26 and Docker.
 
 ```shell
 docker compose up -d --wait   # PostgreSQL on port 5432
@@ -14,10 +14,21 @@ cd backend
 ./mvnw spring-boot:run        # API on port 8080
 ```
 
-Check that it works: http://localhost:8080/actuator/health
+In a second terminal:
 
-Run the tests with `./mvnw verify`. They start their own temporary database, so Docker must be
-running, but Compose is not needed.
+```shell
+cd frontend
+npm ci
+npm start                     # UI on port 4200
+```
+
+Open http://localhost:4200. The page shows whether the backend is up.
+
+## Tests
+
+- Backend: `./mvnw verify` in `backend/`. The tests start their own temporary database, so Docker must
+  be running, but Compose is not needed.
+- Frontend: `npm test` in `frontend/`.
 
 ## Technical decisions
 
@@ -28,5 +39,7 @@ running, but Compose is not needed.
   production.
 - **Email uniqueness is enforced by the database.** A check in application code alone would allow
   duplicates when two registrations arrive at the same time.
-- **CI runs the same command as a developer.** GitHub Actions calls `./mvnw verify` on every pull
+- **The browser sees one origin.** The Angular dev server forwards backend requests to port 8080, so
+  the backend needs no CORS configuration.
+- **CI runs the same commands as a developer.** GitHub Actions builds and tests both apps on every pull
   request and on `main`, so a CI failure can be reproduced locally.
