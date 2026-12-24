@@ -24,6 +24,8 @@ npm start                     # UI on port 4200
 
 Open http://localhost:4200. The page shows whether the backend is up.
 
+API documentation (Swagger UI): http://localhost:8080/swagger-ui.html
+
 ## Tests
 
 - Backend: `./mvnw verify` in `backend/`. The tests start their own temporary database, so Docker must
@@ -41,5 +43,7 @@ Open http://localhost:4200. The page shows whether the backend is up.
   duplicates when two registrations arrive at the same time.
 - **The browser sees one origin.** The Angular dev server forwards backend requests to port 8080, so
   the backend needs no CORS configuration.
+- **API documentation is generated from the code.** springdoc builds the OpenAPI description from the
+  controllers, so it cannot drift from the real endpoints the way a hand-written file can.
 - **CI runs the same commands as a developer.** GitHub Actions builds and tests both apps on every pull
   request and on `main`, so a CI failure can be reproduced locally.
